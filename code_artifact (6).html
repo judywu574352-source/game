@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聽海潮的聲音，遇見更溫柔的北關｜北關海潮公園整體風貌形塑工程</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC (文青襯線) & Noto Sans TC (清晰無襯線) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F9F8F4',
+            paperDark: '#F1EFE9',
+            ink: '#2C3A47',
+            inkLight: '#596875',
+            tide: '#4A7C82',
+            tideLight: '#E6F0F0',
+            naupaka: '#6B8E78',
+            naupakaLight: '#EBF2ED',
+            sand: '#C8A97E',
+            sandLight: '#F7F1E7',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 細膩紙張紋理與日系留白質感 */
+    body {
+      background-color: #F9F8F4;
+      color: #2C3A47;
+      background-image: radial-gradient(rgba(74, 124, 130, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+      letter-spacing: 0.06em;
+    }
+
+    .vertical-poetry {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.25em;
+    }
+
+    /* 柔和卡片陰影與邊框 */
+    .zen-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(44, 58, 71, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(44, 58, 71, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .zen-card:hover {
+      box-shadow: 0 14px 34px -10px rgba(74, 124, 130, 0.12);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9F8F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8D3D5;
+      border-radius: 9999px;
+    }
+
+    /* 進度條波浪微動畫 */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .tide-bar {
+      background: linear-gradient(90deg, #6B8E78 0%, #4A7C82 100%);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-tide/20 selection:text-ink">
+
+  <!-- 頂部導覽列（手機優先設計，清爽固定） -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-ink/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-tide/10 text-tide flex items-center justify-center group-hover:bg-tide group-hover:text-white transition">
+          <i class="fa-solid fa-water text-sm"></i>
+        </span>
+        <div class="leading-tight">
+          <span class="serif-title font-semibold text-sm sm:text-base text-ink block">北關海潮公園</span>
+          <span class="text-[10px] text-inkLight tracking-wider block">整體風貌形塑工程 · 115-213</span>
+        </div>
+      </a>
+
+      <!-- 桌機快速錨點 + 功能按鈕 -->
+      <nav class="flex items-center gap-1 sm:gap-3">
+        <a href="#why" class="hidden md:inline-block text-xs text-inkLight hover:text-tide px-2 py-1 transition">計畫緣由</a>
+        <a href="#progress" class="hidden md:inline-block text-xs text-inkLight hover:text-tide px-2 py-1 transition">每週進度</a>
+        <a href="#notices" class="hidden md:inline-block text-xs text-inkLight hover:text-tide px-2 py-1 transition">管理處公告</a>
+        <a href="#feedback" class="text-xs font-medium bg-tide text-white px-3 py-1.5 rounded-full hover:bg-tide/90 transition shadow-sm">
+          <i class="fa-regular fa-comment-dots mr-1"></i>意見交流
+        </a>
+        <button onclick="openQrModal()" title="顯示圍籬 QR Code" class="w-8 h-8 rounded-full border border-ink/15 text-inkLight hover:text-tide hover:border-tide flex items-center justify-center transition">
+          <i class="fa-solid fa-qrcode text-xs"></i>
+        </button>
+        <button onclick="toggleAdminDrawer()" title="工務所每週維護模式" class="w-8 h-8 rounded-full border border-ink/15 text-inkLight hover:text-sand hover:border-sand flex items-center justify-center transition">
+          <i class="fa-solid fa-sliders text-xs"></i>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 手機版次導覽列（橫向滑動膠囊） -->
+    <div class="md:hidden flex items-center justify-around border-t border-ink/5 bg-paper/95 px-2 py-1.5 text-xs text-inkLight">
+      <a href="#why" class="px-2.5 py-1 rounded-full hover:bg-tideLight hover:text-tide transition">計畫緣由</a>
+      <a href="#progress" class="px-2.5 py-1 rounded-full hover:bg-tideLight hover:text-tide transition">每週進度</a>
+      <a href="#notices" class="px-2.5 py-1 rounded-full hover:bg-tideLight hover:text-tide transition">管理處公告</a>
+      <a href="#feedback" class="px-2.5 py-1 rounded-full hover:bg-tideLight hover:text-tide transition">意見陳情</a>
+    </div>
+  </header>
+
+  <!-- HERO 區塊：文青海岸意象與詩意留白 -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-ink/10">
+    <!-- 背景裝飾海浪 SVG -->
+    <svg class="absolute bottom-0 left-0 w-full text-tide/[0.06] pointer-events-none" viewBox="0 0 1440 220" fill="currentColor">
+      <path d="M0,128L80,138.7C160,149,320,171,480,165.3C640,160,800,128,960,117.3C1120,107,1280,117,1360,122.7L1440,128L1440,220L1360,220C1280,220,1120,220,960,220C800,220,640,220,480,220C320,220,160,220,80,220L0,220Z"></path>
+    </svg>
+
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <!-- 左側主要文案 -->
+        <div class="space-y-5 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-naupakaLight text-naupaka text-xs font-medium tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-naupaka animate-ping"></span>
+            園區正常開放遊憩 · 局部區域溫柔整建中
+          </div>
+
+          <h1 class="serif-title text-3xl sm:text-4xl md:text-[42px] font-bold text-ink leading-[1.35]">
+            聽海潮的聲音，<br />
+            遇見<span class="text-tide underline decoration-sand/60 decoration-2 underline-offset-8">更溫柔的北關</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-inkLight leading-relaxed font-light">
+            感謝您在旅途中與我們相遇。為了讓這片擁有單面山、百年榕蔭與龜山島海景的海岸公園更安全、友善且永續，我們正進行老舊設施再生與無障礙動線梳理。
+          </p>
+
+          <!-- 工程基本資訊標籤 -->
+          <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-inkLight border-t border-ink/10">
+            <div class="flex items-start gap-2">
+              <i class="fa-solid fa-landmark text-tide mt-0.5"></i>
+              <span><strong class="font-medium text-ink">主辦機關：</strong>交通部觀光署東北角及宜蘭海岸國家風景區管理處</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i class="fa-solid fa-compass-drafting text-naupaka mt-0.5"></i>
+              <span><strong class="font-medium text-ink">設計監造：</strong>常式建築師事務所（案號 115-213）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側日系插畫風風景意象卡片 -->
+        <div class="zen-card rounded-2xl p-5 sm:p-6 md:w-72 shrink-0 relative overflow-hidden bg-gradient-to-b from-white to-tideLight/40">
+          <div class="flex justify-between items-start">
+            <div class="space-y-1">
+              <span class="text-[11px] tracking-widest text-tide uppercase font-medium">Beiguan Tidal Park</span>
+              <p class="serif-title text-base font-semibold text-ink">蘭陽八景 · 海岸慢行</p>
+            </div>
+            <span class="vertical-poetry text-[11px] text-inkLight/80 h-24 border-l border-ink/10 pl-2">
+              山海交織・日常前行
+            </span>
+          </div>
+
+          <!-- 簡約海岸線條插畫 -->
+          <div class="my-4 rounded-xl bg-paper p-3 border border-ink/5">
+            <svg viewBox="0 0 240 100" class="w-full h-auto">
+              <!-- 天空留白與太陽 -->
+              <circle cx="185" cy="24" r="10" fill="#C8A97E" opacity="0.35" />
+              <!-- 遠方龜山島 -->
+              <path d="M135,52 Q152,32 168,42 Q182,36 196,52 Z" fill="#4A7C82" opacity="0.35" />
+              <!-- 單面山礁岩 -->
+              <path d="M10,75 L35,35 L58,52 L72,46 L88,75 Z" fill="#6B8E78" opacity="0.55" />
+              <path d="M22,75 L42,48 L60,75 Z" fill="#2C3A47" opacity="0.25" />
+              <!-- 海平面與波紋 -->
+              <path d="M0,75 Q60,71 120,75 T240,75 L240,100 L0,100 Z" fill="#4A7C82" opacity="0.2" />
+              <path d="M95,62 Q140,60 220,62" stroke="#4A7C82" stroke-width="1" fill="none" stroke-dasharray="4 4" />
+              <path d="M110,84 Q150,82 190,84" stroke="#4A7C82" stroke-width="1.2" fill="none" />
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-inkLight">目前總進度</span>
+            <span id="hero-progress-text" class="serif-title font-bold text-lg text-tide">38.5%</span>
+          </div>
+          <div class="w-full h-2 bg-ink/10 rounded-full overflow-hidden mt-1.5">
+            <div id="hero-progress-bar" class="tide-bar h-full rounded-full transition-all duration-700" style="width: 38.5%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模組三（前置快訊）：業主推播｜管理處最新公告與遊憩提醒 -->
+  <section id="notices" class="py-10 sm:py-12 max-w-4xl mx-auto px-5 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-medium tracking-widest text-sand uppercase">Management Notices</span>
+        <h2 class="serif-title text-xl sm:text-2xl font-bold text-ink mt-1">管理處推播 · 遊憩與安全提醒</h2>
+      </div>
+      <!-- 公告分類篩選膠囊 -->
+      <div class="flex flex-wrap gap-1.5 text-xs" id="notice-filters">
+        <button onclick="filterNotices('all')" data-filter="all" class="notice-filter-btn active px-3 py-1 rounded-full bg-ink text-white transition">全部訊息</button>
+        <button onclick="filterNotices('營運資訊')" data-filter="營運資訊" class="notice-filter-btn px-3 py-1 rounded-full bg-white border border-ink/15 text-inkLight hover:border-tide transition">營運資訊</button>
+        <button onclick="filterNotices('交通停車')" data-filter="交通停車" class="notice-filter-btn px-3 py-1 rounded-full bg-white border border-ink/15 text-inkLight hover:border-tide transition">交通停車</button>
+        <button onclick="filterNotices('生態保育')" data-filter="生態保育" class="notice-filter-btn px-3 py-1 rounded-full bg-white border border-ink/15 text-inkLight hover:border-tide transition">生態保育</button>
+      </div>
+    </div>
+
+    <!-- 公告卡片容器（由 JS 動態渲染，支援後台新增） -->
+    <div id="notices-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- 動態填入 -->
+    </div>
+  </section>
+
+  <!-- 模組一：計畫緣由｜為什麼我們在這裡施工？ -->
+  <section id="why" class="py-12 sm:py-16 bg-paperDark/60 border-y border-ink/10">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+        <span class="text-xs font-medium tracking-widest text-tide uppercase">Why We Are Here</span>
+        <h2 class="serif-title text-2xl sm:text-3xl font-bold text-ink">為什麼我們在這裡施工？</h2>
+        <p class="text-sm text-inkLight leading-relaxed">
+          北關海潮公園長年受東北季風與海鹽侵蝕，既有的賣店、公廁與高低階梯已漸顯老態。<br class="hidden sm:inline" />
+          這次工程不追求過度開發，而是透過「減法設計、結構延壽與無障礙串聯」，把海岸還給每一位旅人。
+        </p>
+      </div>
+
+      <!-- 三大改造重點卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 卡片 1 -->
+        <div class="zen-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-tideLight text-tide flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-wheelchair-move"></i>
+            </div>
+            <span class="text-[11px] font-medium text-tide tracking-wider">01 / 無障礙動線重整</span>
+            <h3 class="serif-title text-lg font-bold text-ink mt-1 mb-3">七段平緩坡道，讓所有人都能親近海潮</h3>
+            <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+              拆除阻隔視線的老舊天橋與零散階梯，重新梳理為<strong>七段平緩無障礙坡道</strong>與休憩座椅，順暢串聯觀潮廣場、臨海階台與野岩平台。無論是推著嬰兒車的父母、銀髮長輩或輪椅使用者，都能輕鬆抵達海邊。
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-ink/5 text-[11px] text-inkLight flex items-center gap-1.5">
+            <i class="fa-solid fa-check text-tide"></i> 拆除舊天橋 · 新建無障礙坡道一至七
+          </div>
+        </div>
+
+        <!-- 卡片 2 -->
+        <div class="zen-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-sandLight text-sand flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-house-chimney-window"></i>
+            </div>
+            <span class="text-[11px] font-medium text-sand tracking-wider">02 / 賣店與公廁溫柔再生</span>
+            <h3 class="serif-title text-lg font-bold text-ink mt-1 mb-3">老建築耐震延壽，打造明亮友善公廁</h3>
+            <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+              不盲目大拆大建！我們保留既有賣店棟主體結構，施作<strong>鋼板包覆與耐震補強</strong>，並增設自然採光玻璃天窗；同時將老舊公廁拆除重整，於 C 區新建通風明亮的現代化公廁（增設<strong>無障礙廁所與哺乳室</strong>）及入口服務棟。
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-ink/5 text-[11px] text-inkLight flex items-center gap-1.5">
+            <i class="fa-solid fa-check text-sand"></i> 增設哺乳室 · SUS304抗海風耐候材質
+          </div>
+        </div>
+
+        <!-- 卡片 3 -->
+        <div class="zen-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-naupakaLight text-naupaka flex items-center justify-center text-lg mb-4">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <span class="text-[11px] font-medium text-naupaka tracking-wider">03 / 守護潮間帶與循環工法</span>
+            <h3 class="serif-title text-lg font-bold text-ink mt-1 mb-3">雨污分流零污染，舊混凝土化身景觀石籠</h3>
+            <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+              全面落實<strong>「雨、污水確實分流」</strong>，新設兩套預鑄式污水處理設施（75人份與20人份）與油脂截留槽，守護潮間帶生態。拆除下來的舊混凝土塊經過機械碾碎篩分，直接就地再利用填充於<strong>景觀石籠</strong>，並原地細心守護百年大榕樹。
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-ink/5 text-[11px] text-inkLight flex items-center gap-1.5">
+            <i class="fa-solid fa-check text-naupaka"></i> B5混凝土塊循環再利用 · 百年榕樹原地保留
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模組二：工程週報｜每週進度透明更新 -->
+  <section id="progress" class="py-12 sm:py-16 max-w-4xl mx-auto px-5 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-medium tracking-widest text-tide uppercase">Weekly Progress Report</span>
+        <h2 class="serif-title text-2xl sm:text-3xl font-bold text-ink mt-1">工程週報 · 每週進度透明更新</h2>
+      </div>
+      <div class="inline-flex items-center gap-2 text-xs bg-white px-3.5 py-2 rounded-xl border border-ink/10 text-inkLight">
+        <i class="fa-regular fa-calendar-check text-tide"></i>
+        <span>更新期別：<strong id="report-week-label" class="text-ink font-medium">2026年11月 第4週</strong></span>
+      </div>
+    </div>
+
+    <!-- 整體進度總覽大卡片 -->
+    <div class="zen-card rounded-2xl p-6 sm:p-8 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-baseline justify-between">
+            <span class="text-sm font-medium text-ink">整體施工累計進度</span>
+            <span id="main-progress-pct" class="serif-title text-3xl font-bold text-tide">38.5%</span>
+          </div>
+          <div class="w-full h-3.5 bg-paperDark rounded-full overflow-hidden p-0.5 border border-ink/10">
+            <div id="main-progress-bar" class="tide-bar h-full rounded-full transition-all duration-700" style="width: 38.5%"></div>
+          </div>
+          <p id="weekly-summary-text" class="text-xs sm:text-sm text-inkLight leading-relaxed pt-1">
+            <strong>本週施工重點：</strong>已完成既設建物（賣店棟與舊公廁）局部拆除與 B5 混凝土塊碾碎篩分；本週持續進行賣店棟 A/B 區柱體鋼板包覆耐震補強、入口棟基礎開挖及公廁區給排水管線配置。
+          </p>
+        </div>
+
+        <div class="bg-paper rounded-xl p-4 border border-ink/10 space-y-2.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-inkLight">目前施工階段</span>
+            <span id="current-stage-badge" class="font-medium text-tide bg-tideLight px-2 py-0.5 rounded">結構補強與基礎工程</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-inkLight">預定完工開放</span>
+            <span id="target-completion" class="font-medium text-ink">2027年 第二季</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-inkLight">環境監測狀態</span>
+            <span class="font-medium text-naupaka"><i class="fa-solid fa-circle-check mr-1"></i>水保與生態檢核正常</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五大分項工程進度燈號 -->
+      <div class="mt-8 pt-6 border-t border-ink/10">
+        <h3 class="text-xs font-semibold text-inkLight tracking-wider uppercase mb-4">分項工區即時狀態</h3>
+        <div id="sub-tasks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 近期施工週報時間軸 (Timeline) -->
+    <div class="zen-card rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="serif-title text-base font-bold text-ink">近期施工紀事時間軸</h3>
+        <span class="text-[11px] text-inkLight">點擊項目可檢視現場施工說明</span>
+      </div>
+      <div id="timeline-container" class="relative border-l-2 border-tide/30 ml-3 space-y-5 py-1">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 模組四：溫柔傾聽｜園區意見與即時反映管道（串接 Google Sheet） -->
+  <section id="feedback" class="py-12 sm:py-16 bg-gradient-to-b from-paperDark/50 to-tideLight/30 border-t border-ink/10">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6">
+      <div class="text-center space-y-2.5 mb-8">
+        <span class="text-xs font-medium tracking-widest text-naupaka uppercase">We Listen With Care</span>
+        <h2 class="serif-title text-2xl sm:text-3xl font-bold text-ink">溫柔傾聽 · 工務所即時意見箱</h2>
+        <p class="text-xs sm:text-sm text-inkLight leading-relaxed max-w-xl mx-auto">
+          施工期間若造成您的遊憩不便，我們深感抱歉。<br />
+          歡迎直接在此留言給工務所，您的每一則提醒都會<strong>即時傳送至專案團隊雲端紀錄</strong>，我們將於當日由專人巡檢改善，無須繁瑣公文往返。
+        </p>
+      </div>
+
+      <!-- 表單卡片 -->
+      <div class="zen-card rounded-3xl p-6 sm:p-8 relative">
+        <!-- 右上角 Google Sheet 串接狀態徽章 -->
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-ink/10">
+          <div class="flex items-center gap-2 text-xs">
+            <span id="gas-status-dot" class="w-2 h-2 rounded-full bg-naupaka"></span>
+            <span id="gas-status-text" class="text-inkLight">雲端表單通道就緒（支援 Google Sheet 即時寫入）</span>
+          </div>
+          <button type="button" onclick="openGasModal()" class="text-xs text-tide hover:underline flex items-center gap-1">
+            <i class="fa-solid fa-table"></i> <span>串接設定</span>
+          </button>
+        </div>
+
+        <form id="citizen-feedback-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-6">
+          <!-- 1. 反映類別 -->
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-2.5">
+              1. 您想反映或分享的主題 <span class="text-tide">*</span>
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="category-options">
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="動線與指標建議" class="peer sr-only" checked>
+                <div class="px-3 py-2.5 rounded-xl border border-ink/15 bg-white text-xs text-center text-inkLight peer-checked:border-tide peer-checked:bg-tideLight peer-checked:text-tide peer-checked:font-medium transition">
+                  <i class="fa-solid fa-signs-post mr-1"></i> 動線與指標
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="環境整潔與噪音" class="peer sr-only">
+                <div class="px-3 py-2.5 rounded-xl border border-ink/15 bg-white text-xs text-center text-inkLight peer-checked:border-tide peer-checked:bg-tideLight peer-checked:text-tide peer-checked:font-medium transition">
+                  <i class="fa-solid fa-broom mr-1"></i> 環境與噪音
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="安全防護提醒" class="peer sr-only">
+                <div class="px-3 py-2.5 rounded-xl border border-ink/15 bg-white text-xs text-center text-inkLight peer-checked:border-tide peer-checked:bg-tideLight peer-checked:text-tide peer-checked:font-medium transition">
+                  <i class="fa-solid fa-helmet-safety mr-1"></i> 安全防護提醒
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="未來設施建議" class="peer sr-only">
+                <div class="px-3 py-2.5 rounded-xl border border-ink/15 bg-white text-xs text-center text-inkLight peer-checked:border-tide peer-checked:bg-tideLight peer-checked:text-tide peer-checked:font-medium transition">
+                  <i class="fa-regular fa-lightbulb mr-1"></i> 設施與設計建議
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="給第一線工班的鼓勵" class="peer sr-only">
+                <div class="px-3 py-2.5 rounded-xl border border-ink/15 bg-white text-xs text-center text-inkLight peer-checked:border-naupaka peer-checked:bg-naupakaLight peer-checked:text-naupaka peer-checked:font-medium transition">
+                  <i class="fa-regular fa-heart mr-1"></i> 給工班的鼓勵
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="category" value="其他事項" class="peer sr-only">
+                <div class="px-3 py-2.5 rounded-xl border border-ink/15 bg-white text-xs text-center text-inkLight peer-checked:border-tide peer-checked:bg-tideLight peer-checked:text-tide peer-checked:font-medium transition">
+                  <i class="fa-solid fa-ellipsis mr-1"></i> 其他事項
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. 所在位置快選 -->
+          <div>
+            <label class="block text-xs font-semibold text-ink mb-2">
+              2. 您目前所在的園區位置（選填，有助我們快速定位處理）
+            </label>
+            <div class="flex flex-wrap gap-2" id="location-pills">
+              <button type="button" onclick="selectLocation(this, '觀潮廣場與臨海步道')" class="loc-pill px-3 py-1.5 rounded-full text-xs border border-ink/15 bg-white text-inkLight hover:border-tide transition">觀潮廣場與臨海步道</button>
+              <button type="button" onclick="selectLocation(this, '賣店棟與公廁周邊')" class="loc-pill px-3 py-1.5 rounded-full text-xs border border-ink/15 bg-white text-inkLight hover:border-tide transition">賣店棟與公廁周邊</button>
+              <button type="button" onclick="selectLocation(this, '第一／第二停車場')" class="loc-pill px-3 py-1.5 rounded-full text-xs border border-ink/15 bg-white text-inkLight hover:border-tide transition">第一／第二停車場</button>
+              <button type="button" onclick="selectLocation(this, '百年榕樹與野岩平台')" class="loc-pill px-3 py-1.5 rounded-full text-xs border border-ink/15 bg-white text-inkLight hover:border-tide transition">百年榕樹與野岩平台</button>
+              <button type="button" onclick="selectLocation(this, '入口票亭與台2線側')" class="loc-pill px-3 py-1.5 rounded-full text-xs border border-ink/15 bg-white text-inkLight hover:border-tide transition">入口票亭與台2線側</button>
+            </div>
+            <input type="hidden" id="selected-location" name="location" value="未指定位置" />
+          </div>
+
+          <!-- 3. 意見內容 -->
+          <div>
+            <label for="feedback-message" class="block text-xs font-semibold text-ink mb-2">
+              3. 請寫下您的觀察、建議或想說的話 <span class="text-tide">*</span>
+            </label>
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="例如：往海蝕平台的臨時指標很清楚，但希望轉角處可以再增加一盞夜間照明..."
+              class="w-full rounded-2xl border border-ink/15 bg-white/90 px-4 py-3 text-sm text-ink placeholder:text-inkLight/50 focus:outline-none focus:border-tide focus:ring-2 focus:ring-tide/15 transition"
+            ></textarea>
+          </div>
+
+          <!-- 4. 聯絡方式（選填） -->
+          <div class="bg-paper rounded-2xl p-4 border border-ink/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-ink">4. 聯絡方式（選填）</span>
+              <span class="text-[11px] text-inkLight">若希望工務所專人向您回覆處理結果再填寫即可</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                id="citizen-name"
+                name="name"
+                placeholder="您的稱呼（如：陳先生 / 台北旅客）"
+                class="w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2 text-xs text-ink focus:outline-none focus:border-tide"
+              />
+              <input
+                type="text"
+                id="citizen-contact"
+                name="contact"
+                placeholder="聯絡電話或 Email（選填）"
+                class="w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2 text-xs text-ink focus:outline-none focus:border-tide"
+              />
+            </div>
+          </div>
+
+          <!-- 送出按鈕 -->
+          <button
+            type="submit"
+            id="submit-feedback-btn"
+            class="w-full py-3.5 px-6 rounded-2xl bg-tide hover:bg-tide/90 text-white font-medium text-sm shadow-md shadow-tide/20 flex items-center justify-center gap-2 transition active:scale-[0.99]"
+          >
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>傳送意見給工務所團隊</span>
+          </button>
+        </form>
+
+        <!-- 送出成功後的溫馨回饋畫面（預設隱藏） -->
+        <div id="feedback-success-panel" class="hidden text-center py-6 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-naupakaLight text-naupaka flex items-center justify-center text-2xl mx-auto">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h3 class="serif-title text-xl font-bold text-ink">謝謝您的溫柔提醒，我們收到了！</h3>
+          <p class="text-xs sm:text-sm text-inkLight max-w-md mx-auto leading-relaxed">
+            您的意見已同步登錄至工務所雲端輿情紀錄表，現場工程師將於<strong>今日巡檢時段</strong>優先確認並處理。
+          </p>
+          <div class="inline-block bg-paper border border-ink/15 rounded-xl px-5 py-3 text-xs space-y-1">
+            <div class="text-inkLight">案件追蹤編號</div>
+            <div id="ticket-id-display" class="serif-title text-base font-bold text-tide tracking-wider">BG-20261125-001</div>
+          </div>
+          <div class="pt-3">
+            <button type="button" onclick="resetFeedbackForm()" class="text-xs text-tide hover:underline">
+              <i class="fa-solid fa-rotate-left mr-1"></i> 再寫一則意見
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 緊急聯絡資訊 -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-inkLight px-2">
+        <div>
+          <i class="fa-solid fa-phone-volume text-tide mr-1.5"></i>
+          現場緊急通報專線：<strong>03-978-0727</strong>（北關海潮公園管理站）
+        </div>
+        <div>
+          主辦機關：交通部觀光署東北角及宜蘭海岸國家風景區管理處
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-ink text-paper/80 py-8 text-xs">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left space-y-1">
+        <p class="serif-title text-sm text-white font-semibold">北關海潮公園整體風貌形塑工程（115-213）</p>
+        <p class="text-paper/60">主辦機關：交通部觀光署東北角及宜蘭海岸國家風景區管理處 ｜ 設計監造：常式建築師事務所</p>
+      </div>
+      <div class="flex items-center gap-4 text-paper/70">
+        <button onclick="openQrModal()" class="hover:text-white transition"><i class="fa-solid fa-qrcode mr-1"></i>圍籬QR碼</button>
+        <button onclick="toggleAdminDrawer()" class="hover:text-white transition"><i class="fa-solid fa-pen-to-square mr-1"></i>工務所更新</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 1：Google Sheet (Google Apps Script) 串接設定與一鍵複製程式碼 -->
+  <!-- ===================================================================== -->
+  <div id="gas-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paper rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl border border-ink/15 space-y-5">
+      <div class="flex items-center justify-between border-b border-ink/10 pb-3">
+        <div>
+          <span class="text-[11px] font-semibold text-tide uppercase">Google Sheets Integration</span>
+          <h3 class="serif-title text-lg font-bold text-ink">串接 Google 雲端試算表設定精靈</h3>
+        </div>
+        <button onclick="closeGasModal()" class="w-8 h-8 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-inkLight leading-relaxed">
+        <p class="text-ink font-medium">只要 3 步驟，民眾填寫的意見就會自動寫入工務所的 Google Sheet：</p>
+        <ol class="list-decimal list-inside space-y-1.5 bg-white p-3.5 rounded-2xl border border-ink/10">
+          <li>開啟一個新的 <strong>Google 試算表</strong>，點選上方選單「擴充功能」＞「Apps Script」。</li>
+          <li>複製下方程式碼貼上並儲存，點選右上角「部署」＞「新增部署作業」＞類型選「<strong>網頁應用程式</strong>」。</li>
+          <li>執行身分選「<strong>我</strong>」、誰可以存取選「<strong>所有人</strong>」，部署後複製 <strong>Web App URL</strong> 貼在下方即可！</li>
+        </ol>
+
+        <!-- Apps Script 程式碼區塊 -->
+        <div class="relative">
+          <div class="flex items-center justify-between bg-ink text-paper px-3.5 py-2 rounded-t-xl text-[11px]">
+            <span>Code.gs（Google Apps Script 接收端程式碼）</span>
+            <button type="button" onclick="copyGasCode()" class="bg-tide hover:bg-tide/80 text-white px-2.5 py-1 rounded text-[11px] transition">
+              <i class="fa-regular fa-copy mr-1"></i>複製程式碼
+            </button>
+          </div>
+          <pre id="gas-script-code" class="bg-[#1E272E] text-[#D2DAE2] p-3.5 rounded-b-xl text-[11px] overflow-x-auto leading-normal">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["案件編號", "填報時間", "反映類別", "所在位置", "民眾建議內容", "稱呼", "聯絡方式", "處理狀態"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.ticketId,
+    data.timestamp,
+    data.category,
+    data.location,
+    data.message,
+    data.name || "熱心遊客",
+    data.contact || "未留聯絡方式",
+    "待工務所巡檢"
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({result: "success"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+
+        <!-- 輸入 GAS URL -->
+        <div class="pt-2 space-y-2">
+          <label class="block text-xs font-semibold text-ink">貼上您的 Google Apps Script 網頁應用程式網址 (URL)：</label>
+          <input
+            type="url"
+            id="gas-webhook-input"
+            placeholder="https://script.google.com/macros/s/AKfycbx.../exec"
+            class="w-full rounded-xl border border-ink/20 bg-white px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-tide"
+          />
+          <p class="text-[11px] text-inkLight">※ 若尚未設定網址，網頁仍可正常運作並將測試資料暫存於本機瀏覽器中供預覽。</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-ink/10">
+        <button type="button" onclick="closeGasModal()" class="px-4 py-2 rounded-xl text-xs text-inkLight hover:bg-ink/5">取消</button>
+        <button type="button" onclick="saveGasUrl()" class="px-5 py-2 rounded-xl text-xs bg-tide text-white font-medium hover:bg-tide/90">儲存串接設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 2：工務所每週快速更新小幫手（抽屜面板） -->
+  <!-- ===================================================================== -->
+  <div id="admin-drawer" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-paper w-full max-w-md h-full overflow-y-auto p-6 shadow-2xl border-l border-ink/15 flex flex-col justify-between">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-ink/10 pb-4">
+          <div>
+            <span class="text-[11px] font-semibold text-sand uppercase">Site Office Console</span>
+            <h3 class="serif-title text-lg font-bold text-ink">工務所每週資訊更新小幫手</h3>
+          </div>
+          <button onclick="toggleAdminDrawer()" class="w-8 h-8 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- 區塊 A：更新每週進度 -->
+        <div class="bg-white rounded-2xl p-4 border border-ink/10 space-y-3">
+          <h4 class="text-xs font-bold text-tide flex items-center gap-1.5">
+            <i class="fa-solid fa-chart-line"></i> 1. 更新本週施工進度
+          </h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-inkLight mb-1">總進度百分比 (%)</label>
+              <input type="number" step="0.1" min="0" max="100" id="admin-pct-input" class="w-full rounded-lg border border-ink/15 px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-inkLight mb-1">更新期別文字</label>
+              <input type="text" id="admin-week-input" class="w-full rounded-lg border border-ink/15 px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-inkLight mb-1">目前主要施工階段</label>
+            <input type="text" id="admin-stage-input" class="w-full rounded-lg border border-ink/15 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-inkLight mb-1">本週施工重點摘要（顯示於進度條下方）</label>
+            <textarea id="admin-summary-input" rows="3" class="w-full rounded-lg border border-ink/15 px-3 py-1.5 text-xs"></textarea>
+          </div>
+          <button type="button" onclick="applyWeeklyUpdate()" class="w-full py-2 rounded-xl bg-tide text-white text-xs font-medium hover:bg-tide/90 transition">
+            套用本週進度並新增至時間軸
+          </button>
+        </div>
+
+        <!-- 區塊 B：新增業主推播公告 -->
+        <div class="bg-white rounded-2xl p-4 border border-ink/10 space-y-3">
+          <h4 class="text-xs font-bold text-naupaka flex items-center gap-1.5">
+            <i class="fa-solid fa-bullhorn"></i> 2. 發布管理處最新推播訊息
+          </h4>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-inkLight mb-1">公告分類</label>
+              <select id="admin-notice-tag" class="w-full rounded-lg border border-ink/15 px-2.5 py-1.5 text-xs bg-white">
+                <option value="營運資訊">營運資訊</option>
+                <option value="交通停車">交通停車</option>
+                <option value="生態保育">生態保育</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-inkLight mb-1">發布日期</label>
+              <input type="text" id="admin-notice-date" value="2026.11.25" class="w-full rounded-lg border border-ink/15 px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-inkLight mb-1">公告標題</label>
+            <input type="text" id="admin-notice-title" placeholder="例如：本週末連續假期大型機具停止進出" class="w-full rounded-lg border border-ink/15 px-3 py-1.5 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-inkLight mb-1">公告內文</label>
+            <textarea id="admin-notice-body" rows="2" placeholder="輸入給遊客的提醒內容..." class="w-full rounded-lg border border-ink/15 px-3 py-1.5 text-xs"></textarea>
+          </div>
+          <button type="button" onclick="addNewNotice()" class="w-full py-2 rounded-xl bg-naupaka text-white text-xs font-medium hover:bg-naupaka/90 transition">
+            發布至管理處推播區
+          </button>
+        </div>
+
+        <!-- 區塊 C：本機已收集意見預覽 -->
+        <div class="bg-white rounded-2xl p-4 border border-ink/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-ink">3. 近期民眾意見紀錄 (<span id="local-feedback-count">0</span>)</h4>
+            <button type="button" onclick="exportFeedbackCsv()" class="text-[11px] text-tide hover:underline">
+              <i class="fa-solid fa-download mr-1"></i>匯出 CSV
+            </button>
+          </div>
+          <div id="local-feedback-list" class="max-h-40 overflow-y-auto space-y-2 text-[11px] text-inkLight">
+            <p class="text-center py-3">尚無新增意見紀錄</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 mt-6 border-t border-ink/10 flex justify-between items-center text-[11px] text-inkLight">
+        <button type="button" onclick="resetDemoData()" class="text-red-500 hover:underline">重置為預設資料</button>
+        <button type="button" onclick="toggleAdminDrawer()" class="px-4 py-1.5 rounded-lg bg-ink text-white">完成關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 彈窗 3：圍籬輸出用 QR Code 預覽視窗 -->
+  <!-- ===================================================================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paper rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-ink/15 space-y-4">
+      <div class="flex justify-between items-center">
+        <span class="text-xs font-semibold text-tide">圍籬帆布印刷專用</span>
+        <button onclick="closeQrModal()" class="w-7 h-7 rounded-full bg-ink/5 flex items-center justify-center text-ink">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-ink/10 inline-block mx-auto shadow-sm">
+        <img id="qr-image" src="" alt="北關海潮公園工程資訊 QR Code" class="w-44 h-44 mx-auto" />
+      </div>
+      <div class="space-y-1">
+        <h4 class="serif-title font-bold text-base text-ink">掃描看工程進度 · 留下您的建議</h4>
+        <p class="text-xs text-inkLight">建議印刷於乙種圍籬帆布右下角（尺寸約 15×15 cm），方便遊憩民眾隨手掃描。</p>
+      </div>
+      <button type="button" onclick="copyPageUrl()" class="w-full py-2.5 rounded-xl bg-tide text-white text-xs font-medium hover:bg-tide/90 transition">
+        <i class="fa-solid fa-link mr-1"></i> 複製網頁連結
+      </button>
+    </div>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs px-4 py-2.5 rounded-full shadow-lg transition-opacity duration-300">
+    提示訊息
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 預設工程資料狀態（支援 localStorage 持久化與工務所即時編輯）
+    // =========================================================================
+    const DEFAULT_STATE = {
+      progressPct: 38.5,
+      weekLabel: '2026年11月 第4週',
+      currentStage: '結構補強與基礎工程',
+      targetCompletion: '2027年 第二季',
+      weeklySummary: '本週施工重點：已完成既設建物（賣店棟與舊公廁）局部拆除與 B5 混凝土塊碾碎篩分；本週持續進行賣店棟 A/B 區柱體鋼板包覆耐震補強、入口棟基礎開挖及公廁區給排水管線配置。',
+      subTasks: [
+        { name: '假設工程與安全圍籬', status: '已完成', pct: 100, color: 'naupaka', note: '甲/乙種圍籬區隔、第一停車場暫置區與大榕樹保護架設完成' },
+        { name: '既有建物拆除與B5碎石', status: '進行中', pct: 85, color: 'tide', note: '舊公廁與天橋已拆除，RC塊碾碎至10~15cm供石籠備料' },
+        { name: '賣店棟結構耐震補強', status: '進行中', pct: 45, color: 'tide', note: '既有柱SN400B鋼板包覆灌注環氧樹脂砂漿、屋面開孔整修' },
+        { name: '入口棟新建工程', status: '進行中', pct: 25, color: 'tide', note: '獨立基礎開挖與鋼筋綁紮、曲面屋頂模板放樣' },
+        { name: '七段無障礙坡道與石籠', status: '準備中', pct: 15, color: 'sand', note: '野岩平台與觀潮廣場高程放樣、預鑄座椅工廠開模' },
+        { name: '雨污分流與污水處理槽', status: '進行中', pct: 30, color: 'tide', note: '75人份與20人份FRP污水處理槽基座開挖與管線埋設' }
+      ],
+      timeline: [
+        {
+          date: '2026.11.25（本週）',
+          title: '賣店棟柱體鋼板包覆補強與基礎開挖',
+          detail: '針對攤商棟 A、B 區既設 RC 柱進行表面打毛、裂縫低壓灌注及 SN400B 鋼板包覆，同步進行入口棟基礎放樣。假日期間大型機具全面暫停進出。'
+        },
+        {
+          date: '2026.11.18',
+          title: '拆除混凝土塊碾碎再利用篩分完成',
+          detail: '將拆除既有設施產生之 B5 類混凝土塊，於工區內機械碾碎至粒徑 10～15 公分，通過監造抽驗，後續將全數填充於海岸景觀石籠，達成循環減廢。'
+        },
+        {
+          date: '2026.11.10',
+          title: '老舊公廁與既有天橋安全拆除作業',
+          detail: '完成既有公廁棟與阻隔視線之舊天橋拆除，作業期間全程設置防溢座與灑水抑塵，確保臨海岩岸與潮間帶零污染。'
+        },
+        {
+          date: '2026.10.28',
+          title: '園區安全圍籬區隔與百年大榕樹保護',
+          detail: '完成第一停車場工區圍籬架設，保留公園景觀步道區與第二停車場正常開放；並為園區內既有大榕樹及喬木設立保護圍欄。'
+        }
+      ],
+      notices: [
+        {
+          id: 1,
+          tag: '營運資訊',
+          date: '2026.11.25',
+          title: '公園景觀步道區與第二停車場「維持正常開放」',
+          body: '施工期間，單面山步道、一線天、海蝕平台及第二停車場皆正常開放遊客參觀！僅「第一停車場」局部區域作為工務所、物料暫置及植栽假植區。',
+          highlight: true
+        },
+        {
+          id: 2,
+          tag: '交通停車',
+          date: '2026.11.22',
+          title: '例假日大型機具管制與台2線出入口提醒',
+          body: '為維護週末旅遊品質與安全，週六、週日及國定假日原則上停止大型工程車輛進出。請開車民眾優先停放於第二停車場或北側車位，並留意園區單向動線。',
+          highlight: false
+        },
+        {
+          id: 3,
+          tag: '生態保育',
+          date: '2026.11.15',
+          title: '守護百年榕蔭與海蝕平台生態檢核',
+          body: '本工程導入施工階段生態檢核機制，工區臨海側均設有防溢阻隔設施，避免砂土流入潮間帶；既有大榕樹與草海桐皆已造冊原地保護或區內假植。',
+          highlight: false
+        }
+      ]
+    };
+
+    let appState = loadState();
+    let activeNoticeFilter = 'all';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('beiguan_project_state_v1');
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('beiguan_project_state_v1', JSON.stringify(appState));
+      } catch (e) {
+        console.warn('無法儲存至 localStorage', e);
+      }
+    }
+
+    // =========================================================================
+    // 2. 畫面渲染邏輯
+    // =========================================================================
+    function renderAll() {
+      // 更新進度百分比與文字
+      const pctStr = `${appState.progressPct}%`;
+      document.getElementById('hero-progress-text').textContent = pctStr;
+      document.getElementById('hero-progress-bar').style.width = pctStr;
+      document.getElementById('main-progress-pct').textContent = pctStr;
+      document.getElementById('main-progress-bar').style.width = pctStr;
+      document.getElementById('report-week-label').textContent = appState.weekLabel;
+      document.getElementById('current-stage-badge').textContent = appState.currentStage;
+      document.getElementById('target-completion').textContent = appState.targetCompletion;
+      document.getElementById('weekly-summary-text').innerHTML = appState.weeklySummary;
+
+      // 渲染分項工區狀態
+      const subGrid = document.getElementById('sub-tasks-grid');
+      subGrid.innerHTML = appState.subTasks.map(task => {
+        const badgeColor = task.color === 'naupaka'
+          ? 'bg-naupakaLight text-naupaka'
+          : task.color === 'sand'
+            ? 'bg-sandLight text-sand'
+            : 'bg-tideLight text-tide';
+        const barColor = task.color === 'naupaka' ? 'bg-naupaka' : task.color === 'sand' ? 'bg-sand' : 'bg-tide';
+
+        return `
+          <div class="bg-paper rounded-xl p-3.5 border border-ink/10 flex flex-col justify-between space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-ink">${task.name}</span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full shrink-0 ${badgeColor}">${task.status} ${task.pct}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-ink/10 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full" style="width: ${task.pct}%"></div>
+            </div>
+            <p class="text-[11px] text-inkLight leading-snug">${task.note}</p>
+          </div>
+        `;
+      }).join('');
+
+      // 渲染時間軸
+      const timelineEl = document.getElementById('timeline-container');
+      timelineEl.innerHTML = appState.timeline.map((item, idx) => `
+        <div class="relative pl-5 group cursor-pointer" onclick="this.querySelector('.tl-detail').classList.toggle('hidden')">
+          <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full border-2 border-paper ${idx === 0 ? 'bg-tide scale-110' : 'bg-naupaka/70'}"></span>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-[11px] font-medium text-tide">${item.date}</span>
+            <span class="text-[10px] text-inkLight group-hover:text-tide transition"><i class="fa-solid fa-chevron-down"></i></span>
+          </div>
+          <h4 class="text-xs sm:text-sm font-semibold text-ink mt-0.5">${item.title}</h4>
+          <p class="tl-detail ${idx === 0 ? '' : 'hidden'} text-xs text-inkLight leading-relaxed mt-1.5 bg-paper p-3 rounded-xl border border-ink/5">
+            ${item.detail}
+          </p>
+        </div>
+      `).join('');
+
+      // 渲染業主推播公告
+      renderNotices();
+
+      // 同步管理抽屜輸入框預設值
+      document.getElementById('admin-pct-input').value = appState.progressPct;
+      document.getElementById('admin-week-input').value = appState.weekLabel;
+      document.getElementById('admin-stage-input').value = appState.currentStage;
+      document.getElementById('admin-summary-input').value = appState.weeklySummary.replace(/<[^>]*>/g, '');
+
+      // 更新 Google Sheet 串接狀態顯示
+      updateGasStatusIndicator();
+      renderLocalFeedbackList();
+    }
+
+    function renderNotices() {
+      const container = document.getElementById('notices-container');
+      const filtered = activeNoticeFilter === 'all'
+        ? appState.notices
+        : appState.notices.filter(n => n.tag === activeNoticeFilter);
+
+      container.innerHTML = filtered.map(notice => {
+        const tagStyle = notice.tag === '營運資訊'
+          ? 'bg-tideLight text-tide'
+          : notice.tag === '交通停車'
+            ? 'bg-sandLight text-sand'
+            : 'bg-naupakaLight text-naupaka';
+
+        return `
+          <div class="zen-card rounded-2xl p-5 ${notice.highlight ? 'border-l-4 border-l-tide' : ''}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full ${tagStyle}">${notice.tag}</span>
+              <span class="text-[11px] text-inkLight">${notice.date}</span>
+            </div>
+            <h3 class="serif-title text-base font-bold text-ink mb-2 leading-snug">${notice.title}</h3>
+            <p class="text-xs text-inkLight leading-relaxed">${notice.body}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterNotices(tag) {
+      activeNoticeFilter = tag;
+      document.querySelectorAll('.notice-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === tag) {
+          btn.classList.add('bg-ink', 'text-white');
+          btn.classList.remove('bg-white', 'text-inkLight', 'border', 'border-ink/15');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white');
+          btn.classList.add('bg-white', 'text-inkLight', 'border', 'border-ink/15');
+        }
+      });
+      renderNotices();
+    }
+
+    // =========================================================================
+    // 3. 民眾意見陳情表單 & Google Sheet (GAS) 串接
+    // =========================================================================
+    function selectLocation(btn, locText) {
+      document.querySelectorAll('.loc-pill').forEach(el => {
+        el.classList.remove('bg-tideLight', 'border-tide', 'text-tide', 'font-medium');
+        el.classList.add('bg-white', 'border-ink/15', 'text-inkLight');
+      });
+      btn.classList.remove('bg-white', 'border-ink/15', 'text-inkLight');
+      btn.classList.add('bg-tideLight', 'border-tide', 'text-tide', 'font-medium');
+      document.getElementById('selected-location').value = locText;
+    }
+
+    async function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-feedback-btn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>正在傳送至工務所雲端...</span>';
+
+      const category = document.querySelector('input[name="category"]:checked')?.value || '一般建議';
+      const location = document.getElementById('selected-location').value || '未指定位置';
+      const message = document.getElementById('feedback-message').value.trim();
+      const name = document.getElementById('citizen-name').value.trim();
+      const contact = document.getElementById('citizen-contact').value.trim();
+
+      const now = new Date();
+      const dateCode = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      const randomSeq = String(Math.floor(100 + Math.random() * 900));
+      const ticketId = `BG-${dateCode}-${randomSeq}`;
+      const timestamp = now.toLocaleString('zh-TW', { hour12: false });
+
+      const payload = { ticketId, timestamp, category, location, message, name, contact };
+
+      // 儲存一份至本機紀錄供工務所檢視與匯出 CSV
+      saveLocalFeedback(payload);
+
+      // 檢查是否有設定 Google Apps Script Webhook URL
+      const gasUrl = localStorage.getItem('beiguan_gas_url') || '';
+
+      try {
+        if (gasUrl) {
+          // 使用 no-cors 模式傳送 JSON 給 Google Apps Script（避免跨網域預檢阻擋）
+          await fetch(gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // 模擬網路傳輸延遲
+          await new Promise(resolve => setTimeout(resolve, 650));
+        }
+
+        // 切換為成功感謝畫面
+        document.getElementById('citizen-feedback-form').classList.add('hidden');
+        document.getElementById('feedback-success-panel').classList.remove('hidden');
+        document.getElementById('ticket-id-display').textContent = ticketId;
+        showToast(gasUrl ? '已同步寫入 Google 雲端試算表！' : '意見已記錄（目前為本機預覽模式）');
+      } catch (err) {
+        console.error(err);
+        showToast('傳送發生異常，已為您保留於本機紀錄');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    function resetFeedbackForm() {
+      document.getElementById('citizen-feedback-form').reset();
+      document.getElementById('selected-location').value = '未指定位置';
+      document.querySelectorAll('.loc-pill').forEach(el => {
+        el.classList.remove('bg-tideLight', 'border-tide', 'text-tide', 'font-medium');
+        el.classList.add('bg-white', 'border-ink/15', 'text-inkLight');
+      });
+      document.getElementById('feedback-success-panel').classList.add('hidden');
+      document.getElementById('citizen-feedback-form').classList.remove('hidden');
+    }
+
+    function saveLocalFeedback(item) {
+      const list = JSON.parse(localStorage.getItem('beiguan_feedback_logs') || '[]');
+      list.unshift(item);
+      localStorage.setItem('beiguan_feedback_logs', JSON.stringify(list));
+      renderLocalFeedbackList();
+    }
+
+    function renderLocalFeedbackList() {
+      const list = JSON.parse(localStorage.getItem('beiguan_feedback_logs') || '[]');
+      document.getElementById('local-feedback-count').textContent = list.length;
+      const container = document.getElementById('local-feedback-list');
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-center py-3">尚無新增意見紀錄</p>';
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="p-2.5 rounded-lg bg-paper border border-ink/10 space-y-1">
+          <div class="flex justify-between font-medium text-ink">
+            <span>[${item.category}] ${item.location}</span>
+            <span class="text-tide">${item.ticketId}</span>
+          </div>
+          <p class="text-inkLight">${item.message}</p>
+          <div class="text-[10px] text-inkLight/70">${item.timestamp} · ${item.name || '匿名旅客'} ${item.contact ? `(${item.contact})` : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function exportFeedbackCsv() {
+      const list = JSON.parse(localStorage.getItem('beiguan_feedback_logs') || '[]');
+      if (list.length === 0) {
+        showToast('目前尚無意見紀錄可匯出');
+        return;
+      }
+      const headers = ['案件編號', '填報時間', '反映類別', '所在位置', '建議內容', '稱呼', '聯絡方式'];
+      const rows = list.map(i => [i.ticketId, i.timestamp, i.category, i.location, `"${i.message.replace(/"/g, '""')}"`, i.name || '匿名', i.contact || '無']);
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `北關海潮公園_民眾意見紀錄_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 4. Google Apps Script 彈窗與設定管理
+    // =========================================================================
+    function openGasModal() {
+      document.getElementById('gas-webhook-input').value = localStorage.getItem('beiguan_gas_url') || '';
+      document.getElementById('gas-modal').classList.remove('hidden');
+    }
+
+    function closeGasModal() {
+      document.getElementById('gas-modal').classList.add('hidden');
+    }
+
+    function saveGasUrl() {
+      const url = document.getElementById('gas-webhook-input').value.trim();
+      localStorage.setItem('beiguan_gas_url', url);
+      updateGasStatusIndicator();
+      closeGasModal();
+      showToast(url ? '已成功綁定 Google Sheet 接收網址！' : '已清除網址，切換為本機測試模式');
+    }
+
+    function updateGasStatusIndicator() {
+      const url = localStorage.getItem('beiguan_gas_url') || '';
+      const dot = document.getElementById('gas-status-dot');
+      const text = document.getElementById('gas-status-text');
+      if (url) {
+        dot.className = 'w-2 h-2 rounded-full bg-naupaka animate-pulse';
+        text.textContent = '已連線至 Google 雲端試算表（即時寫入啟用中）';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-sand';
+        text.textContent = '雲端表單通道就緒（點右側「串接設定」可綁定 Google Sheet）';
+      }
+    }
+
+    function copyGasCode() {
+      const codeText = document.getElementById('gas-script-code').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = codeText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('已複製 Google Apps Script 程式碼！');
+    }
+
+    // =========================================================================
+    // 5. 工務所每週快速維護抽屜 & QR Code 彈窗
+    // =========================================================================
+    function toggleAdminDrawer() {
+      document.getElementById('admin-drawer').classList.toggle('hidden');
+    }
+
+    function applyWeeklyUpdate() {
+      const newPct = parseFloat(document.getElementById('admin-pct-input').value);
+      const newWeek = document.getElementById('admin-week-input').value.trim();
+      const newStage = document.getElementById('admin-stage-input').value.trim();
+      const newSummary = document.getElementById('admin-summary-input').value.trim();
+
+      if (!isNaN(newPct)) appState.progressPct = Math.min(100, Math.max(0, newPct));
+      if (newWeek) appState.weekLabel = newWeek;
+      if (newStage) appState.currentStage = newStage;
+      if (newSummary) {
+        appState.weeklySummary = `<strong>本週施工重點：</strong>${newSummary.replace(/^本週施工重點：/, '')}`;
+        // 同步新增一筆到時間軸最上方
+        const todayStr = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+        appState.timeline.unshift({
+          date: `${todayStr}（${newWeek || '最新週報'}）`,
+          title: `工程進度推進至 ${appState.progressPct}%｜${appState.currentStage}`,
+          detail: newSummary
+        });
+      }
+
+      saveState();
+      renderAll();
+      showToast('本週工程進度與時間軸已更新！');
+    }
+
+    function addNewNotice() {
+      const tag = document.getElementById('admin-notice-tag').value;
+      const date = document.getElementById('admin-notice-date').value.trim() || '最新公告';
+      const title = document.getElementById('admin-notice-title').value.trim();
+      const body = document.getElementById('admin-notice-body').value.trim();
+
+      if (!title || !body) {
+        showToast('請填寫公告標題與內文');
+        return;
+      }
+
+      appState.notices.unshift({
+        id: Date.now(),
+        tag,
+        date,
+        title,
+        body,
+        highlight: true
+      });
+
+      document.getElementById('admin-notice-title').value = '';
+      document.getElementById('admin-notice-body').value = '';
+      saveState();
+      renderAll();
+      showToast('已發布新公告至管理處推播區！');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem('beiguan_project_state_v1');
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      renderAll();
+      showToast('已恢復為預設工程資料');
+    }
+
+    function openQrModal() {
+      const pageUrl = window.location.href;
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=2C3A47&bgcolor=FFFFFF&data=${encodeURIComponent(pageUrl)}`;
+      document.getElementById('qr-image').src = qrApi;
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    function copyPageUrl() {
+      const textarea = document.createElement('textarea');
+      textarea.value = window.location.href;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('已複製網頁連結，可貼給印刷廠製作 QR Code！');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
